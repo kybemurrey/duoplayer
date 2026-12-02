@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10120f">
+    <title>Duoplayer — Your music, in rhythm</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="main.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Duoplayer home">
+          <span class="brand-mark" aria-hidden="true">d</span>
+          <span>duoplayer</span>
+        </a>
+        <div class="topbar-note"><span class="status-dot"></span> YOUR PERSONAL SOUNDTRACK</div>
+      </header>
+
+      <section class="player-layout" aria-label="Music player">
+        <section class="now-playing panel" aria-labelledby="now-playing-heading">
+          <div class="section-kicker" id="now-playing-heading">NOW PLAYING</div>
+
+          <div class="artwork-wrap">
+            <div class="artwork" id="albumArt" aria-hidden="true">
+              <span class="artwork-orbit orbit-one"></span>
+              <span class="artwork-orbit orbit-two"></span>
+              <span class="artwork-note">♪</span>
+            </div>
+            <span class="artwork-caption">SIDE A <span>•</span> YOUR LIBRARY</span>
+          </div>
+
+          <div class="track-details" aria-live="polite">
+            <div class="track-heading">
+              <div>
+                <h1 class="song-title" id="songTitle">No song selected</h1>
+                <p class="song-artist" id="songArtist">Add music from your device to begin</p>
+              </div>
+              <span class="playing-indicator" id="playingIndicator" aria-label="Not playing">
+                <i></i><i></i><i></i><i></i>
+              </span>
+            </div>
+          </div>
+          <p class="player-message" id="playerMessage" role="status" aria-live="polite"></p>
+
+          <div class="timeline">
+            <input class="seek-slider" id="progressBar" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek through track" disabled>
+            <div class="time-labels">
+              <span id="currentTime">0:00</span>
+              <span id="duration">0:00</span>
+            </div>
+          </div>
+
+          <div class="controls" aria-label="Playback controls">
+            <button class="icon-button" id="btnPrev" type="button" aria-label="Previous track" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 6l-9 6 9 6V6Z"/></svg>
+            </button>
+            <button class="play-button" id="btnPlay" type="button" aria-label="Play" disabled>
+              <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z"/></svg>
+              <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM15 5h3v14h-3z"/></svg>
+            </button>
+            <button class="icon-button" id="btnNext" type="button" aria-label="Next track" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 6l9 6-9 6V6Z"/></svg>
+            </button>
+          </div>
+
+          <div class="sound-row">
+            <div class="volume-control">
+              <button class="volume-button" id="volumeButton" type="button" aria-label="Mute">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5ZM15.5 8.5a5 5 0 0 1 0 7M18 5.5a9 9 0 0 1 0 13"/></svg>
+              </button>
+              <input id="volume" type="range" min="0" max="1" step="0.01" value="0.75" aria-label="Volume">
+            </div>
+            <label class="autoplay-control" for="autoplayToggle">
+              <span>Autoplay</span>
+              <input id="autoplayToggle" type="checkbox" checked>
+              <span class="switch" aria-hidden="true"></span>
+            </label>
+          </div>
+        </section>
+
+        <section class="library panel" aria-labelledby="library-heading">
+          <div class="library-header">
+            <div>
+              <div class="section-kicker">MADE FOR YOUR MOMENTS</div>
+              <h2 id="library-heading">Your library<span class="library-count" id="trackCount">0</span></h2>
+            </div>
+            <label class="add-button" for="fileInput">
+              <span aria-hidden="true">+</span> Add music
+            </label>
+            <input id="fileInput" class="visually-hidden" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac,.opus" multiple>
+          </div>
+
+          <div class="playlist-heading" aria-hidden="true">
+            <span>TRACK</span>
+            <span>TIME</span>
+          </div>
+          <ol class="playlist" id="playlist" aria-label="Playlist"></ol>
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon" aria-hidden="true">♫</div>
+            <h3>A little quiet in here</h3>
+            <p>Add audio files from your device to build your playlist.</p>
+            <label class="empty-add" for="fileInput">Choose music <span aria-hidden="true">↗</span></label>
+          </div>
+          <p class="library-footnote">Your music stays on your device · Name files “Artist - Title” to show artist details.</p>
+        </section>
+      </section>
+
+      <footer class="footer"><span>MADE TO PLAY ON REPEAT</span><span>♪ &nbsp; FIND YOUR FREQUENCY</span></footer>
+      <audio id="audio" preload="metadata"></audio>
+    </main>
+  </body>
+</html>
